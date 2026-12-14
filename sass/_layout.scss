@@ -1,0 +1,119 @@
+@use "mixins" as *;
+
+.container {
+
+    max-width: 130rem;
+    margin:8rem auto;
+    background-color: var(--color-grey-light-2);
+    box-shadow: var(--shadow-dark);
+    min-height: 50rem;
+
+    @include respond(large) {
+        margin: 0;
+        max-width: 100%;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    
+}
+
+.header {
+
+    font-size: 1.4rem;
+    height: 7rem;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-grey-light-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @include respond(small) {
+        flex-wrap: wrap;
+        align-content: space-around;
+        height: 11rem;
+    }
+
+}
+
+.content {
+
+    display: flex;
+
+    @include respond(medium) {
+        flex-direction: column;
+    }
+
+}
+
+.sidebar {
+
+    background-color: var(--color-sidebar);
+    flex: 0 0 18%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @include respond(medium) {
+        flex: 0 0 auto;
+    }
+
+}
+
+.main {
+
+    background-color: var(--color-grey-light-2);
+    flex: 1;
+    min-width: 0;
+
+    &:focus {
+        outline: none;
+    }
+
+}
+
+.detail {
+
+    display: flex;
+    padding: 4.5rem;
+    background-color: var(--color-grey-light-2);
+    border-bottom: var(--color-grey-light-4) 1px solid;
+
+    @include respond(medium) {
+        padding: 3rem;
+    }
+
+    @include respond(small) {
+        flex-direction: column;
+    }
+
+}
+
+.description {
+
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-light);
+    padding: 3rem;
+    flex: 0 0 60%;
+    margin-right: 4.5rem;
+
+    @include respond(medium) {
+        margin-right: 3rem;
+    }
+
+    @include respond(small) {
+        margin-right: 0;
+        margin-bottom: 3rem;
+    }
+
+}
+
+.user-reviews {
+
+    flex: 1;
+    font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}

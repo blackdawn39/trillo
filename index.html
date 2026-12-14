@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book hotels, flights, car rentals and local tours in one place. Compare prices, read real guest reviews and reserve with free cancellation.">
+    <meta name="theme-color" content="#d12659">
+    <script>
+        // Apply the saved (or system) theme before the first paint to avoid a flash.
+        try {
+            var t = localStorage.getItem('trillo:theme') ||
+                (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./sass/main.css">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <title>trillo &mdash; Your all-in-one booking app</title>
+</head>
+<body>
+    <a href="#main" class="skip-link" data-skip>Skip to content</a>
+    <div class="container">
+        <header class="header">
+            <a href="#hotel" class="logo-link" aria-label="trillo home">
+                <img src="img/logo.png" alt="" class="logo" width="38" height="33">
+            </a>
+            <form class="search" role="search" data-header-search>
+                <label for="header-search" class="visually-hidden" data-header-search-label>Search hotels</label>
+                <input type="search" id="header-search" class="search__input" placeholder="Search hotels" autocomplete="off">
+                <button type="submit" class="search__button" aria-label="Search">
+                    <svg class="search__icon" aria-hidden="true">
+                        <use href="img/sprite.svg#icon-magnifying-glass"></use>
+                    </svg>
+                </button>
+            </form>
+            <nav class="user-nav" aria-label="Account">
+                <div class="user-nav__item">
+                    <button type="button" class="user-nav__btn" aria-expanded="false" aria-controls="panel-saved" data-popover-trigger>
+                        <svg class="user-nav__icon" aria-hidden="true">
+                            <use href="img/sprite.svg#icon-bookmark"></use>
+                        </svg>
+                        <span class="visually-hidden">Saved items</span>
+                        <span class="user-nav__notification" data-saved-count hidden></span>
+                    </button>
+                    <div class="popover" id="panel-saved" hidden>
+                        <h2 class="popover__title">Saved items</h2>
+                        <ul class="popover__list" data-saved-list></ul>
+                        <p class="popover__empty" data-saved-empty>Nothing saved yet. Tap the bookmark on any tour to keep it here.</p>
+                    </div>
+                </div>
+                <div class="user-nav__item">
+                    <button type="button" class="user-nav__btn" aria-expanded="false" aria-controls="panel-messages" data-popover-trigger>
+                        <svg class="user-nav__icon" aria-hidden="true">
+                            <use href="img/sprite.svg#icon-chat"></use>
+                        </svg>
+                        <span class="visually-hidden">Messages</span>
+                        <span class="user-nav__notification" data-message-count>3</span>
+                    </button>
+                    <div class="popover" id="panel-messages" hidden>
+                        <h2 class="popover__title">Messages</h2>
+                        <ul class="popover__list">
+                            <li class="message" data-message>
+                                <img src="img/user-6.jpg" alt="" class="message__photo" width="40" height="40" loading="lazy">
+                                <div>
+                                    <p class="message__name">Lucy <span class="message__time">2h ago</span></p>
+                                    <p class="message__text">Did you book Las Palmas? We loved the rooftop restaurant!</p>
+                                </div>
+                            </li>
+                            <li class="message" data-message>
+                                <img src="img/user-2.jpg" alt="" class="message__photo" width="40" height="40" loading="lazy">
+                                <div>
+                                    <p class="message__name">Hotel Las Palmas <span class="message__time">Yesterday</span></p>
+                                    <p class="message__text">Thanks for your interest! Airport transfers are free for stays of 5+ nights.</p>
+                                </div>
+                            </li>
+                            <li class="message" data-message>
+                                <img src="img/user-3.jpg" alt="" class="message__photo" width="40" height="40" loading="lazy">
+                                <div>
+                                    <p class="message__name">trillo support <span class="message__time">Mon</span></p>
+                                    <p class="message__text">Your price alert for Lisbon &rarr; Amsterdam is active.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="user-nav__item">
+                    <button type="button" class="user-nav__btn user-nav__user" aria-expanded="false" aria-controls="panel-account" data-popover-trigger>
+                        <img src="img/user.jpg" alt="" class="user-nav__user-photo" width="38" height="38">
+                        <span class="user-nav__user-name">Jonas</span>
+                        <span class="visually-hidden">, account menu</span>
+                    </button>
+                    <div class="popover popover--menu" id="panel-account" hidden>
+                        <h2 class="popover__title">My bookings</h2>
+                        <ul class="popover__list" data-booking-list></ul>
+                        <p class="popover__empty" data-booking-empty>No bookings yet.</p>
+                        <div class="popover__row">
+                            <span id="dark-mode-label">Dark mode</span>
+                            <button type="button" class="toggle" role="switch" aria-checked="false" aria-labelledby="dark-mode-label" data-theme-toggle>
+                                <span class="toggle__thumb" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                        <button type="button" class="popover__action" data-sign-out>Sign out</button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <div class="content">
+            <nav class="sidebar" aria-label="Main">
+                <ul class="side-nav">
+                    <li class="side-nav__item">
+                        <a href="#hotel" class="side-nav__link" data-route="hotel">
+                            <svg class="side-nav__icon" aria-hidden="true">
+                                <use href="img/sprite.svg#icon-home"></use>
+                            </svg>
+                            <span>Hotel</span>
+                        </a>
+                    </li>
+                    <li class="side-nav__item">
+                        <a href="#flight" class="side-nav__link" data-route="flight">
+                            <svg class="side-nav__icon" aria-hidden="true">
+                                <use href="img/sprite.svg#icon-aircraft"></use>
+                            </svg>
+                            <span>Flight</span>
+                        </a>
+                    </li>
+                    <li class="side-nav__item">
+                        <a href="#car" class="side-nav__link" data-route="car">
+                            <svg class="side-nav__icon" aria-hidden="true">
+                                <use href="img/sprite.svg#icon-key"></use>
+                            </svg>
+                            <span>Car Rental</span>
+                        </a>
+                    </li>
+                    <li class="side-nav__item">
+                        <a href="#tours" class="side-nav__link" data-route="tours">
+                            <svg class="side-nav__icon" aria-hidden="true">
+                                <use href="img/sprite.svg#icon-star"></use>
+                            </svg>
+                            <span>Tours</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="legal">
+                    &copy; 2026 by Trillo, All rights reserved.
+                </div>
+            </nav>
+            <main class="main" id="main" tabindex="-1">
+                <section class="view" data-view="hotel" aria-labelledby="hotel-title">
+                <div class="gallery">
+                    <figure class="gallery__item">
+                        <button type="button" class="gallery__btn" data-photo="0" aria-label="Open photo 1 of 3: pool at night">
+                            <img src="img/optimized/hotel-1-800.jpg"
+                                 srcset="img/optimized/hotel-1-400.jpg 400w, img/optimized/hotel-1-800.jpg 800w, img/optimized/hotel-1-1500.jpg 1500w"
+                                 sizes="(max-width: 56.25em) 33vw, (max-width: 75em) 28vw, 360px"
+                                 width="800" height="480"
+                                 alt="The hotel pool lit up at night, framed by palm trees" class="gallery__photo">
+                        </button>
+                    </figure>
+                    <figure class="gallery__item">
+                        <button type="button" class="gallery__btn" data-photo="1" aria-label="Open photo 2 of 3: pool area">
+                            <img src="img/optimized/hotel-2-800.jpg"
+                                 srcset="img/optimized/hotel-2-400.jpg 400w, img/optimized/hotel-2-800.jpg 800w, img/optimized/hotel-2-1500.jpg 1500w"
+                                 sizes="(max-width: 56.25em) 33vw, (max-width: 75em) 28vw, 360px"
+                                 width="800" height="480"
+                                 alt="Outdoor pool with sun loungers and white umbrellas on a sunny day" class="gallery__photo">
+                        </button>
+                    </figure>
+                    <figure class="gallery__item">
+                        <button type="button" class="gallery__btn" data-photo="2" aria-label="Open photo 3 of 3: sea view terrace">
+                            <img src="img/optimized/hotel-3-800.jpg"
+                                 srcset="img/optimized/hotel-3-400.jpg 400w, img/optimized/hotel-3-800.jpg 800w, img/optimized/hotel-3-1500.jpg 1500w"
+                                 sizes="(max-width: 56.25em) 33vw, (max-width: 75em) 28vw, 360px"
+                                 width="800" height="480"
+                                 alt="Whitewashed terrace on the cliffs overlooking the sea at sunset" class="gallery__photo">
+                        </button>
+                    </figure>
+                </div>
+
+                <div class="overview">
+                    <h1 class="overview__heading" id="hotel-title" tabindex="-1">
+                        Hotel Las Palmas
+                    </h1>
+                    <div class="overview__stars" role="img" aria-label="5-star hotel">
+                        <svg class="overview__icon-star" aria-hidden="true"><use href="img/sprite.svg#icon-star"></use></svg>
+                        <svg class="overview__icon-star" aria-hidden="true"><use href="img/sprite.svg#icon-star"></use></svg>
+                        <svg class="overview__icon-star" aria-hidden="true"><use href="img/sprite.svg#icon-star"></use></svg>
+                        <svg class="overview__icon-star" aria-hidden="true"><use href="img/sprite.svg#icon-star"></use></svg>
+                        <svg class="overview__icon-star" aria-hidden="true"><use href="img/sprite.svg#icon-star"></use></svg>
+                    </div>
+                    <div class="overview__location">
+                        <svg class="overview__icon-location" aria-hidden="true">
+                            <use href="img/sprite.svg#icon-location-pin"></use>
+                        </svg>
+                        <a class="btn-inline" href="https://www.google.com/maps/search/?api=1&amp;query=Albufeira%2C+Portugal" target="_blank" rel="noopener">
+                            Albufeira, Portugal<span class="visually-hidden"> (opens map in a new tab)</span>
+                        </a>
+                    </div>
+                    <div class="overview__rating" role="img" aria-label="Guest rating 8.6 out of 10 from 429 reviews">
+                        <div class="overview__rating-average" aria-hidden="true">8.6</div>
+                        <div class="overview__rating-count" aria-hidden="true">429 votes</div>
+                    </div>
+                </div>
+
+                <div class="detail">
+                    <div class="description">
+                        <p class="paragraph">
+                            Hotel Las Palmas sits on the cliffs above Praia da Oura, a five-minute walk from Albufeira&rsquo;s old town. All 86 rooms have a private balcony, and most look straight out over the Atlantic.
+                        </p>
+                        <p class="paragraph">
+                            Spend the day by one of three pools, book a treatment in the spa, or let our concierge plan a boat trip along the coast. In the evening, the rooftop restaurant serves fresh Algarve seafood with a view of the sunset.
+                        </p>
+                        <ul class="list">
+                            <li class="list__item">Close to the beach</li>
+                            <li class="list__item">Breakfast included</li>
+                            <li class="list__item">Free airport shuttle</li>
+                            <li class="list__item">Free wifi in all rooms</li>
+                            <li class="list__item">Air conditioning and heating</li>
+                            <li class="list__item">Pets allowed</li>
+                            <li class="list__item">We speak all languages</li>
+                            <li class="list__item">Perfect for families</li>
+                        </ul>
+                        <div class="recommend">
+                            <p class="recommend__count">
+                                Lucy and 3 other friends recommend this hotel.
+                            </p>
+                            <div class="recommend__friends" aria-hidden="true">
+                                <img src="img/user-3.jpg" alt="" class="recommend__photo" width="40" height="40" loading="lazy">
+                                <img src="img/user-4.jpg" alt="" class="recommend__photo" width="40" height="40" loading="lazy">
+                                <img src="img/user-5.jpg" alt="" class="recommend__photo" width="40" height="40" loading="lazy">
+                                <img src="img/user-6.jpg" alt="" class="recommend__photo" width="40" height="40" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <section class="user-reviews" aria-labelledby="reviews-title">
+                        <h2 class="visually-hidden" id="reviews-title">Guest reviews</h2>
+                        <figure class="review">
+                            <blockquote class="review__text">
+                                <p>Great location and a beautiful pool area. The rooms are a little dated but spotless, and the staff couldn&rsquo;t have been more helpful.</p>
+                            </blockquote>
+                            <figcaption class="review__user">
+                                <img src="img/user-1.jpg" alt="" class="review__photo" width="45" height="45" loading="lazy">
+                                <div class="review__user-box">
+                                    <p class="review__user-name">Nick Smith</p>
+                                    <p class="review__user-date">Nov 23rd, 2026</p>
+                                </div>
+                                <div class="review__rating"><span class="visually-hidden">Rated </span>7.8<span class="visually-hidden"> out of 10</span></div>
+                            </figcaption>
+                        </figure>
+
+                        <figure class="review">
+                            <blockquote class="review__text">
+                                <p>The view from our balcony was unreal and breakfast on the terrace was the highlight of our trip. We&rsquo;re already planning to come back next summer.</p>
+                            </blockquote>
+                            <figcaption class="review__user">
+                                <img src="img/user-2.jpg" alt="" class="review__photo" width="45" height="45" loading="lazy">
+                                <div class="review__user-box">
+                                    <p class="review__user-name">Mary Thomas</p>
+                                    <p class="review__user-date">Oct 13th, 2026</p>
+                                </div>
+                                <div class="review__rating"><span class="visually-hidden">Rated </span>9.3<span class="visually-hidden"> out of 10</span></div>
+                            </figcaption>
+                        </figure>
+
+                        <div class="user-reviews__more" id="reviews-more" hidden>
+                            <figure class="review">
+                                <blockquote class="review__text">
+                                    <p>Perfect for families: the kids&rsquo; pool and the beach shuttle made everything easy. Ask for a room on the top floor for the best view.</p>
+                                </blockquote>
+                                <figcaption class="review__user">
+                                    <img src="img/user-5.jpg" alt="" class="review__photo" width="45" height="45" loading="lazy">
+                                    <div class="review__user-box">
+                                        <p class="review__user-name">Mark Evans</p>
+                                        <p class="review__user-date">Sep 2nd, 2026</p>
+                                    </div>
+                                    <div class="review__rating"><span class="visually-hidden">Rated </span>8.9<span class="visually-hidden"> out of 10</span></div>
+                                </figcaption>
+                            </figure>
+
+                            <figure class="review">
+                                <blockquote class="review__text">
+                                    <p>Quiet, clean and a short walk from the old town. The airport shuttle was on time both ways. Wifi was a bit slow by the pool.</p>
+                                </blockquote>
+                                <figcaption class="review__user">
+                                    <img src="img/user-4.jpg" alt="" class="review__photo" width="45" height="45" loading="lazy">
+                                    <div class="review__user-box">
+                                        <p class="review__user-name">Daniel Rossi</p>
+                                        <p class="review__user-date">Aug 19th, 2026</p>
+                                    </div>
+                                    <div class="review__rating"><span class="visually-hidden">Rated </span>8.4<span class="visually-hidden"> out of 10</span></div>
+                                </figcaption>
+                            </figure>
+                        </div>
+
+                        <button type="button" class="btn-inline" aria-expanded="false" aria-controls="reviews-more" data-reviews-toggle>
+                            <span data-reviews-label>Show all 4 reviews</span> <span aria-hidden="true">&rarr;</span>
+                        </button>
+                    </section>
+                </div>
+
+                <div class="cta">
+                    <h2 class="cta__book-now">
+                        Good news! We have 4 free rooms for your selected dates!
+                    </h2>
+                    <button type="button" class="btn" data-open-booking>Book now</button>
+                    <p class="cta__note">
+                        <svg class="cta__note-icon" aria-hidden="true"><use href="img/icons.svg#icon-check"></use></svg>
+                        Free cancellation &middot; Pay at the hotel &middot; Only 4 rooms left
+                    </p>
+                </div>
+                </section>
+                <!-- ============ FLIGHT ============ -->
+                <section class="view" data-view="flight" aria-labelledby="flight-title" hidden>
+                    <header class="view-hero view-hero--flight">
+                        <p class="view-hero__eyebrow">Flights</p>
+                        <h1 class="view-hero__title" id="flight-title" tabindex="-1">Where do you want to fly?</h1>
+                        <p class="view-hero__text">Compare fares from 400+ airlines. No hidden fees, free cancellation on most tickets.</p>
+                    </header>
+
+                    <form class="booking-form" data-form="flight" novalidate>
+                        <fieldset class="segmented">
+                            <legend class="visually-hidden">Trip type</legend>
+                            <input type="radio" class="segmented__input" name="trip" id="trip-round" value="round" checked>
+                            <label for="trip-round" class="segmented__label">Round trip</label>
+                            <input type="radio" class="segmented__input" name="trip" id="trip-oneway" value="oneway">
+                            <label for="trip-oneway" class="segmented__label">One way</label>
+                        </fieldset>
+
+                        <div class="booking-form__grid booking-form__grid--flight">
+                            <div class="field" data-area="from">
+                                <label class="field__label" for="flight-from">From</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/sprite.svg#icon-aircraft"></use></svg>
+                                    <input class="field__input" id="flight-from" name="from" list="airports" value="Lisbon (LIS)" placeholder="City or airport" autocomplete="off" required>
+                                </div>
+                                <p class="field__error" id="flight-from-error"></p>
+                            </div>
+
+                            <button type="button" class="icon-btn" data-area="swap" data-swap aria-label="Swap origin and destination" title="Swap">
+                                <svg class="icon-btn__icon"><use href="img/icons.svg#icon-swap"></use></svg>
+                            </button>
+
+                            <div class="field" data-area="to">
+                                <label class="field__label" for="flight-to">To</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/sprite.svg#icon-location-pin"></use></svg>
+                                    <input class="field__input" id="flight-to" name="to" list="airports" placeholder="City or airport" autocomplete="off" required>
+                                </div>
+                                <p class="field__error" id="flight-to-error"></p>
+                            </div>
+
+                            <div class="field" data-area="depart">
+                                <label class="field__label" for="flight-depart">Depart</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-calendar"></use></svg>
+                                    <input class="field__input" type="date" id="flight-depart" name="depart" required>
+                                </div>
+                                <p class="field__error" id="flight-depart-error"></p>
+                            </div>
+
+                            <div class="field" data-area="return">
+                                <label class="field__label" for="flight-return">Return</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-calendar"></use></svg>
+                                    <input class="field__input" type="date" id="flight-return" name="return" required>
+                                </div>
+                                <p class="field__error" id="flight-return-error"></p>
+                            </div>
+
+                            <div class="field" data-area="pax">
+                                <label class="field__label" for="flight-pax">Passengers</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-user"></use></svg>
+                                    <select class="field__input field__input--select" id="flight-pax" name="pax">
+                                        <option value="1">1 adult</option>
+                                        <option value="2" selected>2 adults</option>
+                                        <option value="3">3 adults</option>
+                                        <option value="4">4 adults</option>
+                                        <option value="5">5 adults</option>
+                                        <option value="6">6 adults</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="field" data-area="cabin">
+                                <label class="field__label" for="flight-cabin">Cabin class</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/sprite.svg#icon-star"></use></svg>
+                                    <select class="field__input field__input--select" id="flight-cabin" name="cabin">
+                                        <option>Economy</option>
+                                        <option>Premium economy</option>
+                                        <option>Business</option>
+                                        <option>First</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--small" data-area="submit">Search flights</button>
+                        </div>
+                    </form>
+
+                    <datalist id="airports">
+                        <option value="Lisbon (LIS)"></option>
+                        <option value="Faro (FAO)"></option>
+                        <option value="Porto (OPO)"></option>
+                        <option value="Amsterdam (AMS)"></option>
+                        <option value="Barcelona (BCN)"></option>
+                        <option value="Berlin (BER)"></option>
+                        <option value="Istanbul (IST)"></option>
+                        <option value="London (LHR)"></option>
+                        <option value="Madrid (MAD)"></option>
+                        <option value="Paris (CDG)"></option>
+                        <option value="Rome (FCO)"></option>
+                    </datalist>
+
+                    <div class="results">
+                        <div class="results__header">
+                            <div>
+                                <h2 class="results__title" data-flight-title>Popular flights from Lisbon</h2>
+                                <p class="results__meta" data-flight-count aria-live="polite"></p>
+                            </div>
+                            <div class="results__controls">
+                                <label class="switch">
+                                    <input type="checkbox" class="switch__input" data-nonstop>
+                                    <span class="switch__track" aria-hidden="true"></span>
+                                    <span class="switch__label">Nonstop only</span>
+                                </label>
+                                <div class="chips" role="group" aria-label="Sort flights">
+                                    <button type="button" class="chip" data-sort="best" aria-pressed="true">Best</button>
+                                    <button type="button" class="chip" data-sort="price" aria-pressed="false">Cheapest</button>
+                                    <button type="button" class="chip" data-sort="duration" aria-pressed="false">Fastest</button>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="flight-list" data-flight-list></ul>
+                        <div class="empty-state" data-flight-empty hidden>
+                            <svg class="empty-state__icon"><use href="img/icons.svg#icon-compass"></use></svg>
+                            <p class="empty-state__title">No nonstop flights on this route</p>
+                            <p class="empty-state__text">Turn off &ldquo;Nonstop only&rdquo; to see connecting flights.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ============ CAR RENTAL ============ -->
+                <section class="view" data-view="car" aria-labelledby="car-title" hidden>
+                    <header class="view-hero view-hero--car">
+                        <p class="view-hero__eyebrow">Car rental</p>
+                        <h1 class="view-hero__title" id="car-title" tabindex="-1">Hit the road your way</h1>
+                        <p class="view-hero__text">Unlimited mileage and free cancellation up to 48 hours before pick-up.</p>
+                    </header>
+
+                    <form class="booking-form" data-form="car" novalidate>
+                        <div class="booking-form__grid booking-form__grid--car">
+                            <div class="field" data-area="loc">
+                                <label class="field__label" for="car-location">Pick-up location</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/sprite.svg#icon-location-pin"></use></svg>
+                                    <input class="field__input" id="car-location" name="location" list="car-locations" value="Faro Airport (FAO)" placeholder="Airport, city or hotel" autocomplete="off" required>
+                                </div>
+                                <p class="field__error" id="car-location-error"></p>
+                            </div>
+
+                            <div class="field" data-area="pdate">
+                                <label class="field__label" for="car-pickup">Pick-up date</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-calendar"></use></svg>
+                                    <input class="field__input" type="date" id="car-pickup" name="pickup" required>
+                                </div>
+                                <p class="field__error" id="car-pickup-error"></p>
+                            </div>
+
+                            <div class="field" data-area="ptime">
+                                <label class="field__label" for="car-pickup-time">Time</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-clock"></use></svg>
+                                    <select class="field__input field__input--select" id="car-pickup-time" name="pickupTime" data-times="10:00"></select>
+                                </div>
+                            </div>
+
+                            <div class="field" data-area="rdate">
+                                <label class="field__label" for="car-return">Drop-off date</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-calendar"></use></svg>
+                                    <input class="field__input" type="date" id="car-return" name="return" required>
+                                </div>
+                                <p class="field__error" id="car-return-error"></p>
+                            </div>
+
+                            <div class="field" data-area="rtime">
+                                <label class="field__label" for="car-return-time">Time</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-clock"></use></svg>
+                                    <select class="field__input field__input--select" id="car-return-time" name="returnTime" data-times="10:00"></select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--small" data-area="submit">Find cars</button>
+                        </div>
+                    </form>
+
+                    <datalist id="car-locations">
+                        <option value="Faro Airport (FAO)"></option>
+                        <option value="Albufeira City Centre"></option>
+                        <option value="Lisbon Airport (LIS)"></option>
+                        <option value="Porto Airport (OPO)"></option>
+                        <option value="Hotel Las Palmas, Albufeira"></option>
+                    </datalist>
+
+                    <div class="results">
+                        <div class="results__header">
+                            <div>
+                                <h2 class="results__title" data-car-title>Cars at Faro Airport (FAO)</h2>
+                                <p class="results__meta" data-car-count aria-live="polite"></p>
+                            </div>
+                            <div class="chips" role="group" aria-label="Filter by car type">
+                                <button type="button" class="chip" data-car-filter="all" aria-pressed="true">All</button>
+                                <button type="button" class="chip" data-car-filter="economy" aria-pressed="false">Economy</button>
+                                <button type="button" class="chip" data-car-filter="suv" aria-pressed="false">SUV</button>
+                                <button type="button" class="chip" data-car-filter="premium" aria-pressed="false">Premium</button>
+                                <button type="button" class="chip" data-car-filter="electric" aria-pressed="false">Electric</button>
+                            </div>
+                        </div>
+                        <ul class="card-grid" data-car-list></ul>
+                        <details class="credits">
+                            <summary>Photo credits</summary>
+                            <ul class="credits__list">
+                                <li>Fiat 500: <a href="https://commons.wikimedia.org/wiki/File:Fiat_500_2016_(Basic_Model).png" target="_blank" rel="noopener">photo</a> by RhysB2005, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+                                <li>Volkswagen Polo: <a href="https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_VI_(2021)_IMG_5665.jpg" target="_blank" rel="noopener">photo</a> by Alexander Migl, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+                                <li>Toyota RAV4: <a href="https://commons.wikimedia.org/wiki/File:TOYOTA_RAV4_(XA50)_China_(18).jpg" target="_blank" rel="noopener">photo</a> by Dinkun Chen, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+                                <li>Peugeot 5008: <a href="https://commons.wikimedia.org/wiki/File:Peugeot_5008_II_2_China_2018-03-26.jpg" target="_blank" rel="noopener">photo</a> by Navigator84, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+                                <li>BMW 3 Series: <a href="https://commons.wikimedia.org/wiki/File:BMW_3_Series_(G20)_(44519252434).jpg" target="_blank" rel="noopener">photo</a> by Rutger van der Maar, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a></li>
+                                <li>Tesla Model 3: <a href="https://commons.wikimedia.org/wiki/File:Tesla_Model_3_(2023)_Autofr%C3%BChling_Ulm_IMG_9282.jpg" target="_blank" rel="noopener">photo</a> by Alexander-93, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
+                            </ul>
+                            <p>Photos via Wikimedia Commons, resized. Cars shown are examples; you may receive a similar model.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- ============ TOURS ============ -->
+                <section class="view" data-view="tours" aria-labelledby="tours-title" hidden>
+                    <header class="view-hero view-hero--tours">
+                        <p class="view-hero__eyebrow">Tours &amp; experiences</p>
+                        <h1 class="view-hero__title" id="tours-title" tabindex="-1">Discover the Algarve with locals</h1>
+                        <p class="view-hero__text">Small groups, expert guides and free cancellation up to 24 hours before.</p>
+                    </header>
+
+                    <form class="booking-form" data-form="tours" novalidate>
+                        <div class="booking-form__grid booking-form__grid--tours">
+                            <div class="field" data-area="dest">
+                                <label class="field__label" for="tour-destination">Destination</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/sprite.svg#icon-location-pin"></use></svg>
+                                    <input class="field__input" id="tour-destination" name="destination" value="Algarve, Portugal" placeholder="Where are you going?" autocomplete="off" required>
+                                </div>
+                                <p class="field__error" id="tour-destination-error"></p>
+                            </div>
+
+                            <div class="field" data-area="date">
+                                <label class="field__label" for="tour-date">Date</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-calendar"></use></svg>
+                                    <input class="field__input" type="date" id="tour-date" name="date" required>
+                                </div>
+                                <p class="field__error" id="tour-date-error"></p>
+                            </div>
+
+                            <div class="field" data-area="people">
+                                <label class="field__label" for="tour-people">Travellers</label>
+                                <div class="field__control">
+                                    <svg class="field__icon"><use href="img/icons.svg#icon-users"></use></svg>
+                                    <select class="field__input field__input--select" id="tour-people" name="people">
+                                        <option value="1">1 traveller</option>
+                                        <option value="2" selected>2 travellers</option>
+                                        <option value="3">3 travellers</option>
+                                        <option value="4">4 travellers</option>
+                                        <option value="5">5+ travellers</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn--small" data-area="submit">Check availability</button>
+                        </div>
+                    </form>
+
+                    <div class="results">
+                        <div class="results__header">
+                            <div>
+                                <h2 class="results__title" data-tour-title>Top experiences near your hotel</h2>
+                                <p class="results__meta" data-tour-count aria-live="polite"></p>
+                            </div>
+                            <div class="chips" role="group" aria-label="Filter by category">
+                                <button type="button" class="chip" data-tour-filter="all" aria-pressed="true">All</button>
+                                <button type="button" class="chip" data-tour-filter="nature" aria-pressed="false">Nature</button>
+                                <button type="button" class="chip" data-tour-filter="culture" aria-pressed="false">Culture</button>
+                                <button type="button" class="chip" data-tour-filter="relax" aria-pressed="false">Wellness</button>
+                            </div>
+                        </div>
+
+                        <ul class="card-grid" data-tour-list>
+                            <li class="tour-card" data-category="nature" data-price="45">
+                                <div class="tour-card__media">
+                                    <img src="img/optimized/hotel-3-800.jpg" srcset="img/optimized/hotel-3-400.jpg 400w, img/optimized/hotel-3-800.jpg 800w" sizes="(max-width: 37.5em) 92vw, 340px" width="800" height="480" loading="lazy" alt="Whitewashed terraces on a cliff above the sea at sunset" class="tour-card__photo">
+                                    <span class="badge">Nature</span>
+                                    <button type="button" class="save-btn" data-save aria-pressed="false" aria-label="Save Sunset Cliff Walk">
+                                        <svg class="save-btn__icon"><use href="img/sprite.svg#icon-bookmark"></use></svg>
+                                    </button>
+                                </div>
+                                <div class="tour-card__body">
+                                    <h3 class="tour-card__title">Sunset Cliff Walk</h3>
+                                    <ul class="meta-list">
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/icons.svg#icon-clock"></use></svg>3 hours</li>
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/icons.svg#icon-users"></use></svg>Max 12</li>
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/sprite.svg#icon-location-pin"></use></svg>Ponta da Piedade</li>
+                                    </ul>
+                                    <p class="rating"><svg class="rating__icon"><use href="img/sprite.svg#icon-star"></use></svg><strong>4.9</strong> (312 reviews)</p>
+                                    <div class="tour-card__footer">
+                                        <p class="price">From <strong class="price__amount">&euro;45</strong> <span class="price__unit">/ person</span></p>
+                                        <button type="button" class="btn-inline" data-book="Sunset Cliff Walk">Book tour <span>&rarr;</span></button>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="tour-card" data-category="culture" data-price="38">
+                                <div class="tour-card__media">
+                                    <img src="img/optimized/hotel-1-800.jpg" srcset="img/optimized/hotel-1-400.jpg 400w, img/optimized/hotel-1-800.jpg 800w" sizes="(max-width: 37.5em) 92vw, 340px" width="800" height="480" loading="lazy" alt="Pool lit by lanterns under palm trees at night" class="tour-card__photo">
+                                    <span class="badge">Culture</span>
+                                    <button type="button" class="save-btn" data-save aria-pressed="false" aria-label="Save Fado Night under the Palms">
+                                        <svg class="save-btn__icon"><use href="img/sprite.svg#icon-bookmark"></use></svg>
+                                    </button>
+                                </div>
+                                <div class="tour-card__body">
+                                    <h3 class="tour-card__title">Fado Night under the Palms</h3>
+                                    <ul class="meta-list">
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/icons.svg#icon-clock"></use></svg>2.5 hours</li>
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/icons.svg#icon-users"></use></svg>Max 30</li>
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/sprite.svg#icon-location-pin"></use></svg>Albufeira</li>
+                                    </ul>
+                                    <p class="rating"><svg class="rating__icon"><use href="img/sprite.svg#icon-star"></use></svg><strong>4.7</strong> (189 reviews)</p>
+                                    <div class="tour-card__footer">
+                                        <p class="price">From <strong class="price__amount">&euro;38</strong> <span class="price__unit">/ person</span></p>
+                                        <button type="button" class="btn-inline" data-book="Fado Night under the Palms">Book tour <span>&rarr;</span></button>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <li class="tour-card" data-category="relax" data-price="29">
+                                <div class="tour-card__media">
+                                    <img src="img/optimized/hotel-2-800.jpg" srcset="img/optimized/hotel-2-400.jpg 400w, img/optimized/hotel-2-800.jpg 800w" sizes="(max-width: 37.5em) 92vw, 340px" width="800" height="480" loading="lazy" alt="Outdoor pool with sun loungers and umbrellas" class="tour-card__photo">
+                                    <span class="badge">Wellness</span>
+                                    <button type="button" class="save-btn" data-save aria-pressed="false" aria-label="Save Morning Aqua Yoga">
+                                        <svg class="save-btn__icon"><use href="img/sprite.svg#icon-bookmark"></use></svg>
+                                    </button>
+                                </div>
+                                <div class="tour-card__body">
+                                    <h3 class="tour-card__title">Morning Aqua Yoga</h3>
+                                    <ul class="meta-list">
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/icons.svg#icon-clock"></use></svg>90 min</li>
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/icons.svg#icon-users"></use></svg>Max 10</li>
+                                        <li class="meta-list__item"><svg class="meta-list__icon"><use href="img/sprite.svg#icon-location-pin"></use></svg>At your hotel</li>
+                                    </ul>
+                                    <p class="rating"><svg class="rating__icon"><use href="img/sprite.svg#icon-star"></use></svg><strong>4.8</strong> (97 reviews)</p>
+                                    <div class="tour-card__footer">
+                                        <p class="price">From <strong class="price__amount">&euro;29</strong> <span class="price__unit">/ person</span></p>
+                                        <button type="button" class="btn-inline" data-book="Morning Aqua Yoga">Book tour <span>&rarr;</span></button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <aside class="promo">
+                            <div class="promo__text">
+                                <h3 class="promo__title">Want something just for you?</h3>
+                                <p>Our local guides can plan a private tour around your interests, pace and budget.</p>
+                            </div>
+                            <button type="button" class="btn btn--light" data-book="a private tour">Plan a private tour</button>
+                        </aside>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <!-- ============ BOOKING DIALOG ============ -->
+    <dialog class="modal" id="booking-dialog" aria-labelledby="booking-title">
+        <form class="modal__form" data-form="booking" novalidate>
+            <header class="modal__header">
+                <div>
+                    <p class="modal__eyebrow">Hotel Las Palmas &middot; Albufeira</p>
+                    <h2 class="modal__title" id="booking-title">Reserve your room</h2>
+                </div>
+                <button type="button" class="close-btn" data-close aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </header>
+
+            <div class="modal__grid">
+                <div class="field">
+                    <label class="field__label" for="booking-in">Check-in</label>
+                    <div class="field__control">
+                        <svg class="field__icon" aria-hidden="true"><use href="img/icons.svg#icon-calendar"></use></svg>
+                        <input class="field__input" type="date" id="booking-in" name="checkin" required autofocus>
+                    </div>
+                    <p class="field__error" id="booking-in-error"></p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="booking-out">Check-out</label>
+                    <div class="field__control">
+                        <svg class="field__icon" aria-hidden="true"><use href="img/icons.svg#icon-calendar"></use></svg>
+                        <input class="field__input" type="date" id="booking-out" name="checkout" required>
+                    </div>
+                    <p class="field__error" id="booking-out-error"></p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="booking-guests">Guests</label>
+                    <div class="field__control">
+                        <svg class="field__icon" aria-hidden="true"><use href="img/icons.svg#icon-users"></use></svg>
+                        <select class="field__input field__input--select" id="booking-guests" name="guests">
+                            <option value="1">1 guest</option>
+                            <option value="2" selected>2 guests</option>
+                            <option value="3">3 guests</option>
+                            <option value="4">4 guests</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <fieldset class="rooms">
+                <legend class="field__label">Room type</legend>
+                <label class="room">
+                    <input type="radio" class="room__input" name="room" value="Standard room" data-price="129" checked>
+                    <span class="room__body">
+                        <span class="room__name">Standard room</span>
+                        <span class="room__desc">Garden view &middot; 24 m&sup2;</span>
+                        <span class="room__price">&euro;129 <span>/ night</span></span>
+                    </span>
+                </label>
+                <label class="room">
+                    <input type="radio" class="room__input" name="room" value="Deluxe sea view" data-price="169">
+                    <span class="room__body">
+                        <span class="room__name">Deluxe sea view</span>
+                        <span class="room__desc">Balcony &middot; 30 m&sup2;</span>
+                        <span class="room__price">&euro;169 <span>/ night</span></span>
+                    </span>
+                </label>
+                <label class="room">
+                    <input type="radio" class="room__input" name="room" value="Cliff suite" data-price="239">
+                    <span class="room__body">
+                        <span class="room__name">Cliff suite</span>
+                        <span class="room__desc">Terrace &amp; hot tub &middot; 52 m&sup2;</span>
+                        <span class="room__price">&euro;239 <span>/ night</span></span>
+                    </span>
+                </label>
+            </fieldset>
+
+            <div class="summary" aria-live="polite">
+                <p class="summary__line" data-booking-line></p>
+                <p class="summary__total">Total <strong data-booking-total></strong></p>
+                <p class="summary__note">Taxes included &middot; Free cancellation until 48h before check-in</p>
+            </div>
+
+            <footer class="modal__footer">
+                <button type="button" class="btn-plain" data-close>Cancel</button>
+                <button type="submit" class="btn btn--small">Confirm booking</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <!-- ============ PHOTO LIGHTBOX ============ -->
+    <dialog class="lightbox" aria-label="Hotel photos">
+        <button type="button" class="close-btn close-btn--light lightbox__close" data-close aria-label="Close photos">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo">
+            <svg aria-hidden="true"><use href="img/sprite.svg#icon-chevron-thin-right"></use></svg>
+        </button>
+        <figure class="lightbox__figure">
+            <img class="lightbox__img" src="" alt="" width="1500" height="900">
+            <figcaption class="lightbox__caption">
+                <span data-lightbox-caption></span>
+                <span class="lightbox__counter" data-lightbox-counter></span>
+            </figcaption>
+        </figure>
+        <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next photo">
+            <svg aria-hidden="true"><use href="img/sprite.svg#icon-chevron-thin-right"></use></svg>
+        </button>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

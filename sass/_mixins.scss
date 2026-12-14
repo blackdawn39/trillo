@@ -1,0 +1,23 @@
+//////////////////////////////
+/// MEDIA QUERY MANAGER
+/// 1200px: büyük tablet / küçük laptop
+///  900px: tablet
+///  600px: telefon
+
+@mixin respond($breakpoint) {
+
+    @if $breakpoint == large {
+        @media only screen and (max-width: 75em) { @content; }     // 1200px
+    }
+    @if $breakpoint == medium {
+        @media only screen and (max-width: 56.25em) { @content; }  // 900px
+    }
+    @if $breakpoint == small {
+        @media only screen and (max-width: 37.5em) { @content; }   // 600px
+    }
+}
+
+// Touch devices and phones: make every control at least 44x44px
+@mixin touch {
+    @media (pointer: coarse), only screen and (max-width: 37.5em) { @content; }
+}

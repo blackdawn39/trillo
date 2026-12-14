@@ -1,0 +1,154 @@
+@use "mixins" as *;
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+html {
+    box-sizing: border-box;
+    font-size: 62.5%;   // 1rem = 10px (kept on every screen size: smaller text hurts readability)
+    color-scheme: light;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    background-image: var(--body-gradient);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: var(--color-grey-dark-2);
+}
+
+//////////////////////////////
+/// DESIGN TOKENS
+/// Every text colour below meets WCAG AA (4.5:1) on the
+/// surfaces it is used on, in both themes.
+
+:root {
+
+    // Brand
+    --color-primary: #d12659;          // backgrounds with white text (5.1:1)
+    --color-primary-text: #d12659;     // pink text & icons on light surfaces
+    --color-primary-light: #ff3366;    // decorative only (gradients)
+    --color-primary-dark: #ba265d;
+
+    // Neutrals (light theme)
+    --color-grey-light-1: #faf9f9;
+    --color-grey-light-2: #f4f2f2;     // page background, fields, dividers
+    --color-grey-light-3: #f0eeee;
+    --color-grey-light-4: #ccc;        // borders only, never text
+
+    --color-grey-dark-1: #333;         // headings
+    --color-grey-dark-2: #555;         // body text (6.7:1)
+    --color-grey-dark-3: #6b6b6b;      // secondary text (4.8:1)
+
+    // Surfaces
+    --color-surface: #fff;             // cards, header
+    --color-sidebar: #333;
+    --color-on-dark: #faf9f9;          // text on the sidebar
+    --color-toast: #333;
+
+    --color-error: #c5221f;
+    --color-success: #1d7a43;
+
+    --body-gradient: linear-gradient(to right bottom, var(--color-primary-light), var(--color-primary-dark));
+
+    --shadow-dark: 0 2rem 6rem rgba(0, 0, 0, .3);
+    --shadow-light: 0 2rem 5rem rgba(0, 0, 0, .06);
+
+    --skeleton-band: rgba(0, 0, 0, .06);
+}
+
+[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --color-primary-text: #ff7aa2;
+
+    --color-grey-light-1: #2b2b32;
+    --color-grey-light-2: #1b1b20;
+    --color-grey-light-3: #222228;
+    --color-grey-light-4: #4a4a52;
+
+    --color-grey-dark-1: #ececec;
+    --color-grey-dark-2: #c4c4c4;
+    --color-grey-dark-3: #a3a3a3;
+
+    --color-surface: #26262c;
+    --color-sidebar: #141417;
+    --color-toast: #3a3a42;
+
+    --color-error: #ff8080;
+    --color-success: #4cd88a;
+
+    --body-gradient: linear-gradient(to right bottom, #4a1428, #120a0e);
+
+    --shadow-dark: 0 2rem 6rem rgba(0, 0, 0, .6);
+    --shadow-light: 0 2rem 5rem rgba(0, 0, 0, .35);
+
+    --skeleton-band: rgba(255, 255, 255, .06);
+}
+
+//////////////////////////////
+/// ACCESSIBILITY
+
+[hidden] {
+    display: none !important;
+}
+
+// Visible focus ring for keyboard users only
+:focus-visible {
+    outline: 2px solid var(--color-primary-text);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 2000;
+    padding: 1rem 2rem;
+    font-size: 1.4rem;
+    color: #fff;
+    background-color: var(--color-primary);
+    border-radius: 3px;
+    transform: translateY(-200%);
+    transition: transform .2s;
+
+    &:focus {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
