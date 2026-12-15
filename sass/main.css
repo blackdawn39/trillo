@@ -1091,9 +1091,14 @@ body {
 .field__input[type=date] {
   -webkit-appearance: none;
   appearance: none;
+  display: block;
   min-width: 0;
+  max-width: 100%;
+  margin: 0;
 }
 .field__input::-webkit-date-and-time-value {
+  min-width: 0;
+  margin: 0;
   text-align: left;
 }
 @media only screen and (max-width: 37.5em) {
@@ -1189,8 +1194,46 @@ body {
   opacity: 0.45;
 }
 
+.field__control--date {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--color-grey-light-2);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.field__control--date .field__input,
+.field__control--date .field__input:hover,
+.field__control--date .field__input:focus {
+  height: 4.4rem;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+@media only screen and (max-width: 37.5em) {
+  .field__control--date .field__input,
+  .field__control--date .field__input:hover,
+  .field__control--date .field__input:focus {
+    height: 4.6rem;
+  }
+}
+.field__control--date:hover {
+  border-color: var(--color-grey-light-4);
+}
+.field__control--date:focus-within {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary-text);
+  box-shadow: 0 0 0 3px rgba(235, 47, 100, 0.15);
+}
+.field--invalid .field__control--date {
+  background-color: var(--color-surface);
+  border-color: var(--color-error);
+}
+
 @media only screen and (max-width: 22em) {
-  .field__control:has([type=date]) .field__icon {
+  .field__control--date .field__icon {
     display: none;
   }
   .field__input[type=date] {
@@ -2438,12 +2481,12 @@ body {
 }
 .modal__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 3.2rem 1.5rem;
 }
 @media only screen and (max-width: 37.5em) {
   .modal__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .modal__footer {
