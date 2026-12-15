@@ -10,7 +10,7 @@
     border-radius: 3px;
 
     @include respond(small) {
-        margin-left: 2rem;
+        margin-left: $gutter-phone;
     }
 }
 
@@ -33,7 +33,7 @@
     @include respond(small) {
         order: 1;
         flex: 0 0 100%;
-        padding: 0 1.5rem;
+        padding: 0 $gutter-phone;
     }
 
     &__input {
@@ -49,8 +49,12 @@
         margin-right: -4.5rem;
         transition: all .2s;
 
+        // The button sits exactly on top of the field's right end
         @include respond(small) {
             width: 100%;
+            height: 4.4rem;
+            margin-right: -4.4rem;
+            padding-right: 4.8rem;
         }
 
         &:focus {
@@ -85,6 +89,11 @@
         align-items: center;
         justify-content: center;
 
+        @include respond(small) {
+            width: 4.4rem;
+            height: 4.4rem;
+        }
+
         &:hover .search__icon {
             fill: var(--color-primary-text);
         }
@@ -118,6 +127,11 @@
 
         position: relative;
         height: 100%;
+
+        // Avatar lines up with the right edge of the page content
+        @include respond(small) {
+            &:last-child > .user-nav__btn { padding-right: $gutter-phone; }
+        }
     }
 
     &__btn {
@@ -283,7 +297,13 @@
 
         @include respond(small) {
             flex-direction: column;
-            padding: 1.5rem .5rem;
+            gap: .5rem;
+            height: 6rem;
+            padding: 0 .4rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.2;
+            white-space: nowrap;
         }
 
     }
@@ -297,9 +317,8 @@
 
         @include respond(small) {
             margin-right: 0;
-            margin-bottom: .7rem;
-            width: 1.5rem;
-            height: 1.5rem;
+            width: 2rem;
+            height: 2rem;
         }
 
     }
@@ -397,7 +416,7 @@
         @include respond(small) {
             grid-area: heading;
             font-size: 1.8rem;
-            padding: 1.5rem 2rem 0;
+            padding: 1.5rem $gutter-phone 0;
         }
     }
 
@@ -408,7 +427,7 @@
 
         @include respond(small) {
             grid-area: stars;
-            padding: 0 2rem;
+            padding: 0 $gutter-phone;
         }
     }
 
@@ -436,7 +455,7 @@
 
         @include respond(small) {
             grid-area: location;
-            padding: 0 2rem 1.5rem;
+            padding: 0 $gutter-phone 1.5rem;
         }
     }
 
@@ -672,9 +691,16 @@
         justify-content: center;
         align-items: center;
         flex-wrap: wrap;
+
+        // Keep the check mark on the same line as the text
+        @include respond(small) {
+            display: block;
+        }
     }
 
     &__note-icon {
+
+        vertical-align: -.2rem;
 
         width: 1.5rem;
         height: 1.5rem;

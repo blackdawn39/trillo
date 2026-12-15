@@ -17,6 +17,9 @@
     }
 }
 
+// One shared left/right edge for everything on phones
+$gutter-phone: 1.6rem;
+
 // Touch devices and phones: make every control at least 44x44px
 @mixin touch {
     @media (pointer: coarse), only screen and (max-width: 37.5em) { @content; }

@@ -31,7 +31,7 @@
     @include respond(small) {
         flex-wrap: wrap;
         align-content: space-around;
-        height: 11rem;
+        height: 12rem;
     }
 
 }
@@ -56,6 +56,13 @@
 
     @include respond(medium) {
         flex: 0 0 auto;
+    }
+
+    // Phones: the main navigation stays reachable while scrolling
+    @include respond(small) {
+        position: sticky;
+        top: 0;
+        z-index: 100;
     }
 
 }
@@ -85,6 +92,7 @@
 
     @include respond(small) {
         flex-direction: column;
+        padding: 2.4rem $gutter-phone;
     }
 
 }
@@ -103,7 +111,8 @@
 
     @include respond(small) {
         margin-right: 0;
-        margin-bottom: 3rem;
+        margin-bottom: 2.4rem;
+        padding: 2.4rem 2rem;
     }
 
 }

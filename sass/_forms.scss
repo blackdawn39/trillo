@@ -18,8 +18,8 @@
     }
 
     @include respond(small) {
-        margin: -4rem 1.5rem 0;
-        padding: 2rem 2rem 3rem;
+        margin: -4rem $gutter-phone 0;
+        padding: $gutter-phone;
     }
 
     &__grid {
@@ -28,8 +28,10 @@
         gap: 3rem 2rem;
         align-items: end;
 
+        // Errors take up real space on phones, so rows can sit close together
         @include respond(small) {
-            grid-template-columns: 1fr;
+            gap: 1.6rem 1.2rem;
+            align-items: start;
         }
     }
 
@@ -50,9 +52,13 @@
         }
 
         @include respond(small) {
-            grid-template-columns: 1fr;
-            grid-template-areas: "from" "swap" "to" "depart" "return" "pax" "cabin" "submit";
-            row-gap: 3.2rem;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            grid-template-areas:
+                "from from from from from from from from from from from from"
+                "to to to to to to to to to to to to"
+                "depart depart depart depart depart depart return return return return return return"
+                "pax pax pax pax pax cabin cabin cabin cabin cabin cabin cabin"
+                "submit submit submit submit submit submit submit submit submit submit submit submit";
         }
     }
 
@@ -69,9 +75,7 @@
         }
 
         @include respond(small) {
-            grid-template-columns: 1fr;
-            grid-template-areas: "loc" "pdate" "ptime" "rdate" "rtime" "submit";
-            row-gap: 3.2rem;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
         }
     }
 
@@ -86,9 +90,7 @@
         }
 
         @include respond(small) {
-            grid-template-columns: 1fr;
-            grid-template-areas: "dest" "date" "people" "submit";
-            row-gap: 3.2rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         }
     }
 }
@@ -97,6 +99,17 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
 
 @each $area in $areas {
     [data-area="#{$area}"] { grid-area: $area; }
+}
+
+// Phones: fields share a row, so the icon gives way to the text where it adds
+// nothing (the label already names the field).
+@include respond(small) {
+    [data-area="pax"],
+    [data-area="cabin"],
+    [data-area="people"] {
+        .field__icon { display: none; }
+        .field__input { padding-left: 1.2rem; }
+    }
 }
 
 ////////////////////////////////////
@@ -128,6 +141,11 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
         position: absolute;
         left: 1.4rem;
         top: 50%;
+
+        @include respond(small) {
+            left: 1.2rem;
+        }
+
         transform: translateY(-50%);
         width: 1.7rem;
         height: 1.7rem;
@@ -149,6 +167,22 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
         border: 1px solid transparent;
         border-radius: 3px;
         transition: border-color .2s, background-color .2s, box-shadow .2s;
+
+        // iOS centres dates and sizes the field to its content by default
+        &[type="date"] {
+            -webkit-appearance: none;
+            appearance: none;
+            min-width: 0;
+        }
+
+        &::-webkit-date-and-time-value {
+            text-align: left;
+        }
+
+        @include respond(small) {
+            height: 4.8rem;
+            padding: 0 .8rem 0 3.8rem;
+        }
 
         &::placeholder {
             color: var(--color-grey-dark-3);
@@ -198,6 +232,12 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
         background-repeat: no-repeat;
         background-position: right 1.2rem center;
         background-size: 1.6rem;
+        text-overflow: ellipsis;
+
+        @include respond(small) {
+            padding-right: 2.6rem;
+            background-position: right .8rem center;
+        }
     }
 
     &__error {
@@ -212,6 +252,12 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
         color: var(--color-error);
         display: flex;
         align-items: center;
+
+        @include respond(small) {
+            position: static;
+
+            &:empty { display: none; }
+        }
     }
 
     &__error-icon {
@@ -245,6 +291,14 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
     }
 }
 
+// Very narrow phones (320px): give the dates the full width of their field
+@media only screen and (max-width: 22em) {
+
+    .field__control:has([type="date"]) .field__icon { display: none; }
+    .field__input[type="date"] { padding-left: 1.2rem; }
+    .booking-form__grid--tours { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+
 ////////////////////////////////////
 /// SEGMENTED CONTROL (trip type)
 
@@ -256,6 +310,11 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
     margin-bottom: 2rem;
     background-color: var(--color-grey-light-2);
     border-radius: 100px;
+
+    @include respond(small) {
+        display: flex;
+        margin-bottom: 1.6rem;
+    }
 
     &__input {
 
@@ -274,6 +333,12 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
             display: inline-flex;
             align-items: center;
         }
+
+        @include respond(small) {
+            flex: 1;
+            justify-content: center;
+        }
+
         border-radius: 100px;
         cursor: pointer;
         color: var(--color-grey-dark-2);
@@ -318,8 +383,11 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
     transition: all .3s;
 
     @include respond(small) {
-        justify-self: center;
-        margin: -1.5rem 0;
+        // Sits between "From" and "To", on the right edge of the fields
+        grid-area: to;
+        justify-self: end;
+        z-index: 1;
+        margin: -1.7rem 1.2rem 0 0;
         transform: rotate(90deg);
     }
 
@@ -349,6 +417,18 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
     display: flex;
     flex-wrap: wrap;
     gap: .8rem;
+
+    // Phones: one row that swipes sideways and runs to the screen edge
+    @include respond(small) {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 (-$gutter-phone);
+        padding: .4rem $gutter-phone;
+        scroll-padding: 0 $gutter-phone;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar { display: none; }
+    }
 }
 
 .chip {
@@ -365,6 +445,11 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
 
     @include touch {
         min-height: 4.4rem;
+    }
+
+    @include respond(small) {
+        flex: 0 0 auto;
+        padding: .7rem 1.6rem;
     }
 
     &:hover {
@@ -458,6 +543,10 @@ $areas: from, swap, to, depart, return, pax, cabin, submit, loc, pdate, ptime, r
 
     @include respond(medium) {
         width: 100%;
+    }
+
+    @include respond(small) {
+        height: 5rem;
     }
 }
 

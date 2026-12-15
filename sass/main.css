@@ -128,7 +128,7 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .logo-link {
-    margin-left: 2rem;
+    margin-left: 1.6rem;
   }
 }
 
@@ -147,7 +147,7 @@ body {
   .search {
     order: 1;
     flex: 0 0 100%;
-    padding: 0 1.5rem;
+    padding: 0 1.6rem;
   }
 }
 .search__input {
@@ -165,6 +165,9 @@ body {
 @media only screen and (max-width: 37.5em) {
   .search__input {
     width: 100%;
+    height: 4.4rem;
+    margin-right: -4.4rem;
+    padding-right: 4.8rem;
   }
 }
 .search__input:focus {
@@ -191,6 +194,12 @@ body {
   align-items: center;
   justify-content: center;
 }
+@media only screen and (max-width: 37.5em) {
+  .search__button {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
 .search__button:hover .search__icon {
   fill: var(--color-primary-text);
 }
@@ -212,6 +221,11 @@ body {
 .user-nav__item {
   position: relative;
   height: 100%;
+}
+@media only screen and (max-width: 37.5em) {
+  .user-nav__item:last-child > .user-nav__btn {
+    padding-right: 1.6rem;
+  }
 }
 .user-nav__btn {
   position: relative;
@@ -348,7 +362,13 @@ body {
 @media only screen and (max-width: 37.5em) {
   .side-nav__link:link, .side-nav__link:visited {
     flex-direction: column;
-    padding: 1.5rem 0.5rem;
+    gap: 0.5rem;
+    height: 6rem;
+    padding: 0 0.4rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
   }
 }
 .side-nav__icon {
@@ -360,9 +380,8 @@ body {
 @media only screen and (max-width: 37.5em) {
   .side-nav__icon {
     margin-right: 0;
-    margin-bottom: 0.7rem;
-    width: 1.5rem;
-    height: 1.5rem;
+    width: 2rem;
+    height: 2rem;
   }
 }
 
@@ -436,7 +455,7 @@ body {
   .overview__heading {
     grid-area: heading;
     font-size: 1.8rem;
-    padding: 1.5rem 2rem 0;
+    padding: 1.5rem 1.6rem 0;
   }
 }
 .overview__stars {
@@ -446,7 +465,7 @@ body {
 @media only screen and (max-width: 37.5em) {
   .overview__stars {
     grid-area: stars;
-    padding: 0 2rem;
+    padding: 0 1.6rem;
   }
 }
 .overview__icon-star, .overview__icon-location {
@@ -468,7 +487,7 @@ body {
 @media only screen and (max-width: 37.5em) {
   .overview__location {
     grid-area: location;
-    padding: 0 2rem 1.5rem;
+    padding: 0 1.6rem 1.5rem;
   }
 }
 .overview__icon-location {
@@ -656,7 +675,13 @@ body {
   align-items: center;
   flex-wrap: wrap;
 }
+@media only screen and (max-width: 37.5em) {
+  .cta__note {
+    display: block;
+  }
+}
 .cta__note-icon {
+  vertical-align: -0.2rem;
   width: 1.5rem;
   height: 1.5rem;
   margin-right: 0.6rem;
@@ -774,7 +799,7 @@ body {
   .header {
     flex-wrap: wrap;
     align-content: space-around;
-    height: 11rem;
+    height: 12rem;
   }
 }
 
@@ -797,6 +822,13 @@ body {
 @media only screen and (max-width: 56.25em) {
   .sidebar {
     flex: 0 0 auto;
+  }
+}
+@media only screen and (max-width: 37.5em) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
   }
 }
 
@@ -823,6 +855,7 @@ body {
 @media only screen and (max-width: 37.5em) {
   .detail {
     flex-direction: column;
+    padding: 2.4rem 1.6rem;
   }
 }
 
@@ -841,7 +874,8 @@ body {
 @media only screen and (max-width: 37.5em) {
   .description {
     margin-right: 0;
-    margin-bottom: 3rem;
+    margin-bottom: 2.4rem;
+    padding: 2.4rem 2rem;
   }
 }
 
@@ -869,8 +903,8 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .booking-form {
-    margin: -4rem 1.5rem 0;
-    padding: 2rem 2rem 3rem;
+    margin: -4rem 1.6rem 0;
+    padding: 1.6rem;
   }
 }
 .booking-form__grid {
@@ -880,7 +914,8 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .booking-form__grid {
-    grid-template-columns: 1fr;
+    gap: 1.6rem 1.2rem;
+    align-items: start;
   }
 }
 .booking-form__grid--flight {
@@ -895,9 +930,8 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .booking-form__grid--flight {
-    grid-template-columns: 1fr;
-    grid-template-areas: "from" "swap" "to" "depart" "return" "pax" "cabin" "submit";
-    row-gap: 3.2rem;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas: "from from from from from from from from from from from from" "to to to to to to to to to to to to" "depart depart depart depart depart depart return return return return return return" "pax pax pax pax pax cabin cabin cabin cabin cabin cabin cabin" "submit submit submit submit submit submit submit submit submit submit submit submit";
   }
 }
 .booking-form__grid--car {
@@ -912,9 +946,7 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .booking-form__grid--car {
-    grid-template-columns: 1fr;
-    grid-template-areas: "loc" "pdate" "ptime" "rdate" "rtime" "submit";
-    row-gap: 3.2rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 }
 .booking-form__grid--tours {
@@ -929,9 +961,7 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .booking-form__grid--tours {
-    grid-template-columns: 1fr;
-    grid-template-areas: "dest" "date" "people" "submit";
-    row-gap: 3.2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -999,6 +1029,18 @@ body {
   grid-area: people;
 }
 
+@media only screen and (max-width: 37.5em) {
+  [data-area=pax] .field__icon,
+  [data-area=cabin] .field__icon,
+  [data-area=people] .field__icon {
+    display: none;
+  }
+  [data-area=pax] .field__input,
+  [data-area=cabin] .field__input,
+  [data-area=people] .field__input {
+    padding-left: 1.2rem;
+  }
+}
 .field {
   position: relative;
   min-width: 0;
@@ -1019,6 +1061,13 @@ body {
   position: absolute;
   left: 1.4rem;
   top: 50%;
+}
+@media only screen and (max-width: 37.5em) {
+  .field__icon {
+    left: 1.2rem;
+  }
+}
+.field__icon {
   transform: translateY(-50%);
   width: 1.7rem;
   height: 1.7rem;
@@ -1038,6 +1087,20 @@ body {
   border: 1px solid transparent;
   border-radius: 3px;
   transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.field__input[type=date] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+.field__input::-webkit-date-and-time-value {
+  text-align: left;
+}
+@media only screen and (max-width: 37.5em) {
+  .field__input {
+    height: 4.8rem;
+    padding: 0 0.8rem 0 3.8rem;
+  }
 }
 .field__input::placeholder {
   color: var(--color-grey-dark-3);
@@ -1076,6 +1139,13 @@ body {
   background-repeat: no-repeat;
   background-position: right 1.2rem center;
   background-size: 1.6rem;
+  text-overflow: ellipsis;
+}
+@media only screen and (max-width: 37.5em) {
+  .field__input--select {
+    padding-right: 2.6rem;
+    background-position: right 0.8rem center;
+  }
 }
 .field__error {
   position: absolute;
@@ -1088,6 +1158,14 @@ body {
   color: var(--color-error);
   display: flex;
   align-items: center;
+}
+@media only screen and (max-width: 37.5em) {
+  .field__error {
+    position: static;
+  }
+  .field__error:empty {
+    display: none;
+  }
 }
 .field__error-icon {
   flex: 0 0 auto;
@@ -1111,6 +1189,17 @@ body {
   opacity: 0.45;
 }
 
+@media only screen and (max-width: 22em) {
+  .field__control:has([type=date]) .field__icon {
+    display: none;
+  }
+  .field__input[type=date] {
+    padding-left: 1.2rem;
+  }
+  .booking-form__grid--tours {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}
 .segmented {
   border: none;
   display: inline-flex;
@@ -1118,6 +1207,12 @@ body {
   margin-bottom: 2rem;
   background-color: var(--color-grey-light-2);
   border-radius: 100px;
+}
+@media only screen and (max-width: 37.5em) {
+  .segmented {
+    display: flex;
+    margin-bottom: 1.6rem;
+  }
 }
 .segmented__input {
   position: absolute;
@@ -1133,6 +1228,12 @@ body {
     min-height: 4.4rem;
     display: inline-flex;
     align-items: center;
+  }
+}
+@media only screen and (max-width: 37.5em) {
+  .segmented__label {
+    flex: 1;
+    justify-content: center;
   }
 }
 .segmented__label {
@@ -1171,8 +1272,10 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .icon-btn {
-    justify-self: center;
-    margin: -1.5rem 0;
+    grid-area: to;
+    justify-self: end;
+    z-index: 1;
+    margin: -1.7rem 1.2rem 0 0;
     transform: rotate(90deg);
   }
 }
@@ -1194,6 +1297,19 @@ body {
   flex-wrap: wrap;
   gap: 0.8rem;
 }
+@media only screen and (max-width: 37.5em) {
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -1.6rem;
+    padding: 0.4rem 1.6rem;
+    scroll-padding: 0 1.6rem;
+    scrollbar-width: none;
+  }
+  .chips::-webkit-scrollbar {
+    display: none;
+  }
+}
 
 .chip {
   font-family: inherit;
@@ -1209,6 +1325,12 @@ body {
 @media (pointer: coarse), only screen and (max-width: 37.5em) {
   .chip {
     min-height: 4.4rem;
+  }
+}
+@media only screen and (max-width: 37.5em) {
+  .chip {
+    flex: 0 0 auto;
+    padding: 0.7rem 1.6rem;
   }
 }
 .chip:hover {
@@ -1285,6 +1407,11 @@ body {
     width: 100%;
   }
 }
+@media only screen and (max-width: 37.5em) {
+  .btn--small {
+    height: 5rem;
+  }
+}
 
 .btn--tiny {
   font-size: 1.2rem;
@@ -1323,7 +1450,7 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .view-hero {
-    padding: 3rem 2rem 7rem;
+    padding: 2.4rem 1.6rem 6.4rem;
   }
 }
 .view-hero--flight {
@@ -1365,13 +1492,19 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .view-hero__title {
-    font-size: 2.6rem;
+    font-size: 2.4rem;
+    margin-bottom: 0.6rem;
   }
 }
 .view-hero__text {
   font-size: 1.5rem;
   max-width: 55rem;
   opacity: 0.9;
+}
+@media only screen and (max-width: 37.5em) {
+  .view-hero__text {
+    font-size: 1.4rem;
+  }
 }
 
 .results {
@@ -1384,7 +1517,7 @@ body {
 }
 @media only screen and (max-width: 37.5em) {
   .results {
-    padding: 3rem 1.5rem;
+    padding: 2.8rem 1.6rem;
   }
 }
 .results__header {
@@ -1395,12 +1528,31 @@ body {
   gap: 1.5rem 3rem;
   margin-bottom: 2.5rem;
 }
+@media only screen and (max-width: 37.5em) {
+  .results__header {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 1.2rem;
+    margin-bottom: 1.6rem;
+  }
+}
 .results__title {
   font-size: 2rem;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--color-grey-dark-1);
+}
+@media only screen and (max-width: 37.5em) {
+  .results__title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    scroll-margin-top: 7.6rem;
+  }
 }
 .results__meta {
   font-size: 1.3rem;
@@ -1411,6 +1563,24 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 1.5rem 2.5rem;
+}
+@media only screen and (max-width: 37.5em) {
+  .results__controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.8rem;
+  }
+  .results__controls .switch {
+    justify-content: space-between;
+    flex-direction: row-reverse;
+    font-size: 1.4rem;
+  }
+  .results__controls .switch__track {
+    margin-right: 0;
+  }
+  .results__controls .chip {
+    flex: 1;
+  }
 }
 
 .empty-state {
@@ -1500,6 +1670,9 @@ body {
   .flight-card {
     grid-template-columns: 1fr;
     grid-template-areas: "airline" "route" "offer";
+    gap: 1.6rem;
+    padding: 1.6rem;
+    border-left: none;
   }
 }
 .flight-card__airline {
@@ -1575,7 +1748,7 @@ body {
   transform: rotate(45deg);
 }
 .flight-card__stops {
-  color: var(--color-primary-dark);
+  color: var(--color-primary-text);
 }
 .flight-card__stops--direct {
   color: var(--color-success);
@@ -1704,6 +1877,13 @@ body {
 }
 .car-card__body {
   padding: 2.5rem;
+}
+@media only screen and (max-width: 37.5em) {
+  .car-card__body {
+    padding: 2rem 1.6rem;
+  }
+}
+.car-card__body {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1801,6 +1981,13 @@ body {
 }
 .tour-card__body {
   padding: 2.5rem;
+}
+@media only screen and (max-width: 37.5em) {
+  .tour-card__body {
+    padding: 2rem 1.6rem;
+  }
+}
+.tour-card__body {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1859,6 +2046,13 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem 1.8rem;
+}
+@media only screen and (max-width: 37.5em) {
+  .meta-list {
+    column-gap: 1.4rem;
+  }
+}
+.meta-list {
   margin-bottom: 1.2rem;
 }
 .meta-list__item {
