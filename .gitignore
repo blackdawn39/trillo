@@ -8,3 +8,9 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Generated source maps
+sass/main.css.map
+
+# Editor settings
+.vscode/
